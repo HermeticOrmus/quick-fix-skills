@@ -1,0 +1,15 @@
+{
+  "name": "quick-fix-skills",
+  "description": "The quick-fix triage skill for Claude Code",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "quick-fix-skills",
+      "source": "./",
+      "description": "Fast troubleshooting triage for common, obvious issues: what is broken, what changed, the usual suspect, the smallest fix, and when to escalate."
+    }
+  ]
+}

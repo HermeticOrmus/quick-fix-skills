@@ -1,0 +1,13 @@
+{
+  "name": "quick-fix-skills",
+  "version": "0.1.0",
+  "description": "Fast troubleshooting triage for common, obvious issues: what is broken, what changed, the usual suspect, the smallest fix, and when to escalate.",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/quick-fix-skills",
+  "repository": "https://github.com/HermeticOrmus/quick-fix-skills",
+  "license": "MIT",
+  "keywords": ["skills", "troubleshooting", "triage", "debugging"]
+}

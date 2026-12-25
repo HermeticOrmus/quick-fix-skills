@@ -19,6 +19,8 @@
 
 A single triage file for the routine breakage that does not need an investigation. Drop it in, and Claude runs a fast diagnostic pass instead of a full debugging session.
 
+One line installs it: see [Install](#install).
+
 ## The problem
 
 Most issues are common and obvious. A version mismatch. A typo in a config key. An unset environment variable. A stale cache. A port already in use. These do not need a six-phase root-cause protocol; they need someone to ask the two cheap questions first and reach for the usual suspect.
@@ -39,6 +41,47 @@ Full content: [`CLAUDE.md`](CLAUDE.md). Worked examples: [`EXAMPLES.md`](EXAMPLE
 
 ## Install
 
+### One line, as a Claude Code plugin
+
+```bash
+claude plugin install quick-fix-skills --marketplace HermeticOrmus/quick-fix-skills
+```
+
+This adds the repository as a plugin marketplace and installs its one plugin, `quick-fix-skills`, which carries the skill `quick-fix`. `claude plugin validate` reports that the one-step form works on Claude Code 2.1.275 or later. The same install in two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/quick-fix-skills
+claude plugin install quick-fix-skills@quick-fix-skills
+```
+
+To check what was installed:
+
+```bash
+claude plugin details quick-fix-skills
+```
+
+### One line, with the `skills` CLI
+
+```bash
+npx skills add HermeticOrmus/quick-fix-skills
+```
+
+This copies the skill to `.agents/skills/quick-fix` in the current project and links it at `.claude/skills/quick-fix`. To list the skills of this repository without installing:
+
+```bash
+npx skills add HermeticOrmus/quick-fix-skills --list
+```
+
+### Manual copy (the fallback)
+
+Copy the skill folder [`skills/quick-fix/`](skills/quick-fix/) into `~/.claude/skills/`:
+
+```bash
+git clone https://github.com/HermeticOrmus/quick-fix-skills.git
+mkdir -p ~/.claude/skills
+cp -r quick-fix-skills/skills/quick-fix ~/.claude/skills/
+```
+
 ### As a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
@@ -46,10 +89,6 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks 
 ```bash
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/quick-fix-skills/main/CLAUDE.md
 ```
-
-### As a Claude Code skill
-
-The same content is packaged as a skill under [`skills/quick-fix/`](skills/quick-fix/) for `~/.claude/skills/`. See the `SKILL.md` inside for installation.
 
 ### As a `/quick-fix` slash command
 
